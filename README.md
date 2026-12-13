@@ -4,7 +4,7 @@ Say "Ramesh ne 250 ka doodh liya, udhaar" and the shop's credit ledger updates. 
 
 Live: https://bolkhata-sigma.vercel.app (tap Try Demo, no signup)
 
-Demo video: coming soon
+Demo video (1:33): https://youtu.be/Grcr_KTneeA
 
 | Home | Confirm | Customers | Pay page |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Demo video: coming soon
 
 ## Why
 
-Kirana shops run on udhaar, usually in a paper notebook. Most ledger apps expect typing, which is hard with a queue at the counter. BolKhata takes Hindi, Hinglish, Tamil or English speech instead.
+Kirana shops run on udhaar, usually in a paper notebook. Typing each entry into an app is hard with a queue at the counter. BolKhata takes Hindi, Hinglish, Tamil or English speech instead.
 
 ## What it does
 
