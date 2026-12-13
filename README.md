@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BolKhata
 
-## Getting Started
+Say "Ramesh ne 250 ka doodh liya, udhaar" and the shop's credit ledger updates. One more tap sends Ramesh a WhatsApp reminder with a UPI pay link.
 
-First, run the development server:
+Live: https://bolkhata-sigma.vercel.app (tap Try Demo, no signup)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Demo video: coming soon
+
+| Home | Confirm | Customers | Pay page |
+|---|---|---|---|
+| ![Home](docs/home.png) | ![Confirm card](docs/confirm.png) | ![Customers](docs/customers.png) | ![Pay page](docs/pay.png) |
+
+## Why
+
+Kirana shops run on udhaar, usually in a paper notebook. Most ledger apps expect typing, which is hard with a queue at the counter. BolKhata takes Hindi, Hinglish, Tamil or English speech instead.
+
+## What it does
+
+- Hold the mic, speak one entry, check the card, save. There is a text box for browsers without speech recognition.
+- Keeps a balance for each customer and marks anyone who hasn't paid for more than 15 days.
+- Opens WhatsApp with the reminder already written. The link goes to a page with the amount, a UPI button and a QR code.
+- Reads out the day's totals. Those numbers come from the database, never from the AI.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Phone: Web Speech API] -->|transcript| B[Next.js /api/parse]
+  B -->|prompt + customer names| C[Gemini Flash-Lite]
+  C -->|JSON, checked with zod| B
+  B --> D[Confirm card]
+  D -->|owner taps Confirm| E[(Supabase Postgres)]
+  E --> F[WhatsApp reminder]
+  F --> G[Public pay page: UPI + QR]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Each visitor gets a separate shop through Supabase anonymous sign-in, and row level security keeps shops apart. The pay page can read only the shop name, UPI ID and amount due.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Parser accuracy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+50 held-out sentences in Hinglish, Hindi, Tamil and English:
 
-## Learn More
+| Parser | Amount | Credit or payment | Customer | All three | Median time |
+|---|---|---|---|---|---|
+| Gemini 3.5 Flash-Lite | 50/50 | 50/50 | 50/50 | 50/50 | 1039 ms |
 
-To learn more about Next.js, take a look at the following resources:
+These sentences were drafted with Gemini and typed, not recorded in a shop, so expect lower numbers on real speech. The data is in [`eval/`](eval), and `scripts/eval.ts` reruns the test.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## OxCode
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+OxCode created the project scaffold, reviewed the code for bugs and security problems, ran the checks and made the commits.
 
-## Deploy on Vercel
+## Run it locally
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Needs Node 22.15 or newer.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a Supabase project, turn on anonymous sign-ins and run `supabase/schema.sql` in the SQL editor.
+2. Add a `.env.local` file with the variables below.
+3. Run `npm install`, then `npm run dev`.
+
+| Variable | Use |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase publishable key |
+| `GEMINI_API_KEY` | Gemini API key |
+| `PARSER_PROVIDER` | `gemini` (default) or `adaption` |
+| `ADAPTION_API_KEY`, `ADAPTION_MODEL_ID` | Only for `adaption` |
+
+Tests: `node --test src/lib/hisaab.test.ts`
