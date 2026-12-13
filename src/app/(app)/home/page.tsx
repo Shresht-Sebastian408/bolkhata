@@ -69,15 +69,16 @@ function Home() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{shop.name || "BolKhata"}</h1>
+      <div className="-mx-4 -mt-4 flex flex-col gap-4 rounded-b-[2rem] bg-[radial-gradient(circle_at_50%_40%,#7d161b,#4a0a10_65%)] p-4 pb-6 text-paper">
+      <h1 className="text-3xl">{shop.name || "BolKhata"}</h1>
 
       {paying && (
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-payment/10 p-3">
-          <p className="font-bold text-payment">Recording payment for {payName ?? "customer"}</p>
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-white/10 p-3">
+          <p className="font-bold">Recording payment for {payName ?? "customer"}</p>
           <button
             type="button"
             onClick={() => router.replace("/home")}
-            className="min-h-12 rounded-lg border border-payment px-4 font-medium text-payment"
+            className="min-h-12 rounded-lg border border-paper/50 px-4 font-medium"
           >
             Cancel
           </button>
@@ -94,14 +95,12 @@ function Home() {
           onSaved={onSaved}
         />
       ) : (
-        !error && <div aria-busy className="h-80 animate-pulse rounded-xl bg-line" />
+        !error && <div aria-busy className="h-80 animate-pulse rounded-xl bg-white/10" />
       )}
+      </div>
 
       <section aria-label="Today" className="rounded-xl border border-line bg-card p-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold">Aaj ka hisaab</h2>
-          <HisaabButton />
-        </div>
+        <h2 className="text-2xl">Aaj</h2>
         {error ? (
           <p role="alert" className="mt-2 text-credit">
             {error}{" "}
@@ -115,18 +114,21 @@ function Home() {
           <dl className="mt-2 grid grid-cols-2 gap-2">
             <div>
               <dt className="text-muted">Udhaar diya</dt>
-              <dd className="text-2xl font-bold text-credit">{rupees(sum("credit"))}</dd>
+              <dd className="font-hand text-3xl font-bold text-credit">{rupees(sum("credit"))}</dd>
             </div>
             <div>
               <dt className="text-muted">Paisa mila</dt>
-              <dd className="text-2xl font-bold text-payment">{rupees(sum("payment"))}</dd>
+              <dd className="font-hand text-3xl font-bold text-payment">{rupees(sum("payment"))}</dd>
             </div>
           </dl>
         )}
+        <div className="mt-4">
+          <HisaabButton />
+        </div>
       </section>
 
       <section aria-label="Latest entries">
-        <h2 className="text-lg font-bold">Latest entries</h2>
+        <h2 className="text-2xl">Latest entries</h2>
         {!data ? (
           !error && <div aria-busy className="mt-2 h-24 animate-pulse rounded-lg bg-line" />
         ) : data.latest.length === 0 ? (
@@ -141,7 +143,7 @@ function Home() {
                     {new Date(e.created_at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}
                   </p>
                 </div>
-                <p className={`text-lg font-bold ${e.kind === "credit" ? "text-credit" : "text-payment"}`}>
+                <p className={`font-hand text-xl font-bold ${e.kind === "credit" ? "text-credit" : "text-payment"}`}>
                   {rupees(e.amount)} {e.kind === "credit" ? "udhaar" : "jama"}
                 </p>
               </li>

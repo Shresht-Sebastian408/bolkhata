@@ -1,24 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
-import BottomNav from "@/components/BottomNav";
+import { Kalam, Mukta, Rozha_One } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const display = Rozha_One({ variable: "--font-rozha", weight: "400", subsets: ["latin", "devanagari"] });
+const body = Mukta({ variable: "--font-mukta", weight: ["400", "500", "700"], subsets: ["latin", "devanagari"] });
+const hand = Kalam({ variable: "--font-kalam", weight: ["400", "700"], subsets: ["latin", "devanagari"] });
 
 export const metadata: Metadata = {
-  title: "BolKhata",
-  description: "Bolo, khata ban gaya. A voice-first credit ledger for kirana shops.",
+  title: "BolKhata: bolo, khata ban gaya",
+  description: "A voice-first credit ledger for kirana shops. Speak in Hindi, Hinglish, Tamil or English.",
 };
 
-export const viewport: Viewport = { themeColor: "#a8321f" };
+export const viewport: Viewport = { themeColor: "#4a0a10" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full font-sans">
-        <main className="mx-auto min-h-dvh max-w-md px-4 pt-4 pb-24">{children}</main>
-        <BottomNav />
-      </body>
+    <html lang="en" className={`${display.variable} ${body.variable} ${hand.variable} h-full antialiased`}>
+      <body className="min-h-full font-sans">{children}</body>
     </html>
   );
 }

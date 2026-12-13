@@ -37,7 +37,7 @@ function Form({ shop }: { shop: Shop }) {
 
   return (
     <form onSubmit={save} className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">Settings</h1>
+      <h1 className="text-3xl">Settings</h1>
       <label className="flex flex-col gap-1 font-medium">
         Shop name
         <input className={input} value={name} onChange={(e) => setName(e.target.value)} required />

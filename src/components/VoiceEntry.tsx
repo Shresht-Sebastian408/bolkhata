@@ -1,5 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
+import Icon from "@/components/Icon";
+import Waveform from "@/components/Waveform";
 import ConfirmSheet, { type Confirmed, type Draft } from "@/components/ConfirmSheet";
 import { saveEntry, updateShop } from "@/lib/db";
 import type { CustomerBalance, Kind, ParseResponse, Shop } from "@/lib/types";
@@ -100,7 +102,7 @@ export default function VoiceEntry(props: {
             aria-pressed={lang === l.code}
             onClick={() => pickLang(l.code)}
             className={`min-h-12 rounded-full border px-4 font-medium ${
-              lang === l.code ? "border-brand bg-brand text-white" : "border-line bg-card"
+              lang === l.code ? "border-marigold bg-marigold text-maroon" : "border-paper/30 bg-white/10"
             }`}
           >
             {l.label}
@@ -109,8 +111,9 @@ export default function VoiceEntry(props: {
       </div>
 
       {voice.supported && (
-        <div className="relative mt-2 flex size-28 items-center justify-center">
-          {listening && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-brand/40" />}
+        <div className="relative -mx-4 flex h-44 items-center justify-center self-stretch">
+          <Waveform active={listening} className="absolute inset-0 size-full" />
+          {listening && <span aria-hidden className="absolute size-32 animate-ping rounded-full bg-marigold/40" />}
           <button
             type="button"
             aria-label="Hold to talk"
@@ -124,13 +127,13 @@ export default function VoiceEntry(props: {
             onKeyDown={hold}
             onKeyUp={hold}
             onContextMenu={(e) => e.preventDefault()}
-            className="relative size-24 touch-none rounded-full bg-brand text-4xl text-white shadow-lg select-none disabled:opacity-50"
+            className="relative flex size-32 touch-none items-center justify-center rounded-full bg-marigold text-maroon shadow-[0_0_60px_#ffb22466] transition-transform select-none active:scale-110 disabled:opacity-50"
           >
-            🎤
+            <Icon name="mic" className="size-14" />
           </button>
         </div>
       )}
-      <p className="text-center text-muted" aria-live="polite">
+      <p className="text-center text-xl font-medium" aria-live="polite">
         {parsing
           ? "Samajh raha hoon…"
           : listening
@@ -139,9 +142,9 @@ export default function VoiceEntry(props: {
               ? "Mic dabake rakhein aur boliye"
               : "Is browser mein voice nahi hai. Neeche type karein."}
       </p>
-      <p className="text-center text-sm text-muted">Jaise: &ldquo;{SAMPLE}&rdquo;</p>
+      <p className="text-center text-paper/75">Jaise: &ldquo;{SAMPLE}&rdquo;</p>
       {voice.error && (
-        <p role="alert" className="text-center font-medium text-credit">
+        <p role="alert" className="text-center font-medium text-marigold">
           {voice.error}
         </p>
       )}
@@ -162,20 +165,20 @@ export default function VoiceEntry(props: {
           value={voice.text}
           onChange={(e) => voice.setText(e.target.value)}
           placeholder="Bolein ya yahan likhein…"
-          className="w-full rounded-lg border border-line bg-card p-3 text-lg"
+          className="w-full rounded-lg bg-card p-3 text-lg text-ink placeholder:text-muted"
         />
         <div className="mt-2 grid grid-cols-[1fr_auto] gap-2">
           <button
             type="submit"
             disabled={parsing || listening || !voice.text.trim()}
-            className="min-h-12 rounded-xl bg-brand text-lg font-bold text-white disabled:opacity-50"
+            className="min-h-12 rounded-xl bg-marigold text-lg font-bold text-maroon disabled:opacity-50"
           >
             {parsing ? "Samajh raha hoon…" : "Submit"}
           </button>
           <button
             type="button"
             onClick={() => voice.setText(SAMPLE)}
-            className="min-h-12 rounded-xl border border-line bg-card px-4 font-medium"
+            className="min-h-12 rounded-xl border border-paper/40 px-4 font-medium"
           >
             Try a sample
           </button>
@@ -186,7 +189,7 @@ export default function VoiceEntry(props: {
         <button
           type="button"
           onClick={() => setDraft({ transcript: voice.text.trim(), parsed: null, customerId, kind })}
-          className="min-h-12 w-full rounded-xl border-2 border-payment font-bold text-payment"
+          className="min-h-12 w-full rounded-xl border-2 border-marigold font-bold text-marigold"
         >
           Enter amount
         </button>

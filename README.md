@@ -8,7 +8,7 @@ Demo video: coming soon
 
 | Home | Confirm | Customers | Pay page |
 |---|---|---|---|
-| ![Home](docs/home.png) | ![Confirm card](docs/confirm.png) | ![Customers](docs/customers.png) | ![Pay page](docs/pay.png) |
+| ![Home](public/shots/home.png) | ![Confirm card](public/shots/confirm.png) | ![Customers](public/shots/customers.png) | ![Pay page](public/shots/pay.png) |
 
 ## Why
 

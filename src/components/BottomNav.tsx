@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Icon from "@/components/Icon";
 
 const tabs = [
-  { href: "/home", label: "Home", icon: "🎤" },
-  { href: "/customers", label: "Customers", icon: "📒" },
-  { href: "/settings", label: "Settings", icon: "⚙️" },
-];
+  { href: "/home", label: "Home", icon: "mic" },
+  { href: "/customers", label: "Customers", icon: "book" },
+  { href: "/settings", label: "Settings", icon: "shop" },
+] as const;
 
 export default function BottomNav() {
   const path = usePathname();
@@ -22,7 +23,7 @@ export default function BottomNav() {
             aria-current={active ? "page" : undefined}
             className={`flex min-h-16 flex-1 flex-col items-center justify-center text-sm ${active ? "font-bold text-brand" : "text-muted"}`}
           >
-            <span aria-hidden className="text-xl">{t.icon}</span>
+            <Icon name={t.icon} />
             {t.label}
           </Link>
         );

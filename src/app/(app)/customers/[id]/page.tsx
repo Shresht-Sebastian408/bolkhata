@@ -68,8 +68,8 @@ export default function CustomerPage() {
       <Link href="/customers" className="inline-flex min-h-12 items-center text-brand underline">
         &larr; Customers
       </Link>
-      <h1 className="text-2xl font-bold">{c.name}</h1>
-      <p className={`text-4xl font-bold ${c.balance > 0 ? "text-credit" : "text-payment"}`}>
+      <h1 className="text-4xl">{c.name}</h1>
+      <p className={`font-hand text-5xl font-bold ${c.balance > 0 ? "text-credit" : "text-payment"}`}>
         {c.balance < 0 ? `Advance ${rupees(-c.balance)}` : rupees(c.balance)}
       </p>
 
@@ -111,7 +111,7 @@ export default function CustomerPage() {
         {msg && <p role="status" className="mt-1 text-sm">{msg}</p>}
       </div>
 
-      <h2 className="mt-6 text-lg font-bold">History</h2>
+      <h2 className="mt-6 text-2xl">History</h2>
       {entries.length === 0 ? (
         <p className="text-muted">Abhi koi entry nahi.</p>
       ) : (
@@ -125,7 +125,7 @@ export default function CustomerPage() {
                   {new Date(e.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
                 </span>
               </span>
-              <span className={`font-bold ${e.kind === "credit" ? "text-credit" : "text-payment"}`}>
+              <span className={`font-hand text-xl font-bold ${e.kind === "credit" ? "text-credit" : "text-payment"}`}>
                 {e.kind === "credit" ? "+" : "-"}{rupees(e.amount)}
               </span>
             </li>

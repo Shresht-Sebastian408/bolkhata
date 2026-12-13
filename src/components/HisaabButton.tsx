@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Icon from "@/components/Icon";
 import { getCustomers, getEntries } from "@/lib/db";
 import { startOfToday } from "@/lib/format";
 import { hisaab } from "@/lib/hisaab";
@@ -48,13 +49,14 @@ export default function HisaabButton() {
       <button
         onClick={run}
         disabled={busy}
-        className="min-h-12 w-full rounded-xl border border-line bg-card px-4 text-lg font-semibold disabled:opacity-60"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-maroon px-4 text-lg font-bold text-paper disabled:opacity-60"
       >
-        {busy ? "Hisaab bana rahe hain..." : "Aaj ka hisaab"}
+        <Icon name="sound" />
+        {busy ? "Hisaab bana rahe hain…" : "Aaj ka hisaab sunein"}
       </button>
       {error && <p role="alert" className="mt-2 text-credit">Hisaab nahi aaya: {error}</p>}
       {out && (
-        <div className="mt-2 rounded-xl border border-line bg-card p-3" aria-live="polite">
+        <div className="mt-3" aria-live="polite">
           <p className="text-lg">{out.text}</p>
           <button onClick={() => speak(out.spoken)} className="mt-2 min-h-12 font-semibold text-brand underline">
             Phir se sunein

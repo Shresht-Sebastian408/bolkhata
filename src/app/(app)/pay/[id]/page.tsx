@@ -21,7 +21,7 @@ async function PayInfo({ params }: { params: Promise<{ id: string }> }) {
   if (!row) notFound();
 
   const amount = Number(row.amount);
-  const heading = <p className="text-lg text-muted">{row.shop_name}</p>;
+  const heading = <h1 className="-mx-4 -mt-4 rounded-b-[2rem] bg-maroon px-4 py-8 text-4xl text-paper">{row.shop_name}</h1>;
   if (!(amount > 0))
     return (
       <>
@@ -33,7 +33,7 @@ async function PayInfo({ params }: { params: Promise<{ id: string }> }) {
     <>
       {heading}
       <p className="mt-4 text-muted">Aapka baaki</p>
-      <p className="text-5xl font-bold text-credit">{rupees(amount)}</p>
+      <p className="font-display text-7xl text-credit">{rupees(amount)}</p>
     </>
   );
   if (!row.upi_id)
